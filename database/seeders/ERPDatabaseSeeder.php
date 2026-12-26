@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductBatch;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class ERPDatabaseSeeder extends Seeder
 {
@@ -30,22 +31,26 @@ class ERPDatabaseSeeder extends Seeder
             'name' => 'الفرع الرئيسي',
             'type' => 'pharmacy',
             'phone' => '0590000000',
-            'address' => 'نابلس، فلسطين',
+            'address' => 'فلسطين',
             'status' => 'active',
         ]);
 
-        // 3. إنشاء المستخدم
+        // 3. إنشاء المستخدم (بياناته من .env، وإن لم تُضبط كلمة السر تُولَّد عشوائياً وتُطبع مرة واحدة)
+        $username = env('ADMIN_USERNAME') ?: 'admin';
+        $password = env('ADMIN_PASSWORD') ?: Str::password(16, symbols: false);
         $user = User::create([
             'organization_id' => $organization->id,
-            'username' => 'youssef',
-            'email' => 'admin@example.com',
-            'phone' => '0590000000',
-            'password' => Hash::make('change-me'),
+            'username' => $username,
+            'email' => env('ADMIN_EMAIL') ?: 'admin@example.com',
+            'password' => Hash::make($password),
             'is_active' => true,
         ]);
+        if (!env('ADMIN_PASSWORD') && $this->command) {
+            $this->command->warn('تم إنشاء حساب المدير: ' . $username . ' / ' . $password . '  (احفظها الآن وغيّرها بعد أول دخول)');
+        }
 
         // 4. الاسم الكامل والراتب على المستخدم نفسه
-        $user->forceFill(['full_name' => 'يوسف دوحان', 'salary' => 1200.00, 'branch_id' => $branch->id])->save();
+        $user->forceFill(['full_name' => 'مدير النظام', 'salary' => 1200.00, 'branch_id' => $branch->id])->save();
 
         // 5. إنشاء العميل
         $customer = Customer::create([

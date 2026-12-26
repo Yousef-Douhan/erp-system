@@ -83,24 +83,21 @@ class RolesAndPermissionsSeeder extends Seeder
         // ويمكن إنشاء أدوار إضافية من شاشة «الأدوار والصلاحيات».
 
         // 4. حساب مدير النظام (يُنشأ مرة واحدة فقط ولا تُغيَّر كلمة سره إن كان موجوداً)
-        // على السيرفر: كلمة السر من ADMIN_PASSWORD في .env، وإلا تُولَّد كلمة عشوائية قوية وتُطبع مرة واحدة.
+        // بياناته من .env: ADMIN_USERNAME و ADMIN_EMAIL و ADMIN_PASSWORD.
+        // إذا تُركت كلمة السر فارغة تُولَّد كلمة عشوائية قوية وتُطبع مرة واحدة.
+        $username = env('ADMIN_USERNAME') ?: 'admin';
         $password = env('ADMIN_PASSWORD');
-        $generated = false;
-        if (!$password) {
-            if (app()->environment('production')) {
-                $password = \Illuminate\Support\Str::password(16, symbols: false);
-                $generated = true;
-            } else {
-                $password = 'password'; // للتطوير المحلي فقط
-            }
+        $generated = !$password;
+        if ($generated) {
+            $password = \Illuminate\Support\Str::password(16, symbols: false);
         }
 
-        $adminUser = User::firstOrCreate(
-            ['username' => 'youssef'],
+        // إذا كان في النظام مدير سابق (بأي اسم مستخدم) يُستخدم كما هو ولا يُنشأ حساب ثانٍ
+        $adminUser = User::role($adminRole)->oldest('id')->first() ?? User::firstOrCreate(
+            ['username' => $username],
             [
                 'organization_id' => \App\Models\Organization::whereKey(1)->exists() ? 1 : null,
-                'email'           => 'admin@example.com',
-                'phone'           => '0590000000',
+                'email'           => env('ADMIN_EMAIL') ?: 'admin@example.com',
                 'password'        => bcrypt($password),
                 'is_active'       => true,
             ]
@@ -109,7 +106,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $adminUser->assignRole($adminRole);
 
         if ($adminUser->wasRecentlyCreated && $generated && $this->command) {
-            $this->command->warn('تم إنشاء حساب المدير: youssef / ' . $password . '  (احفظها الآن وغيّرها بعد أول دخول)');
+            $this->command->warn('تم إنشاء حساب المدير: ' . $username . ' / ' . $password . '  (احفظها الآن وغيّرها بعد أول دخول)');
         }
     }
 }
