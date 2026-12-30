@@ -56,6 +56,12 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// النسخة التجريبية العامة (DEMO_MODE=true): كل زائر يأخذ صيدلية وهمية خاصة به
+if (config('demo.enabled')) {
+    Route::post('/demo/start', [\App\Http\Controllers\DemoController::class, 'start'])->name('demo.start')->middleware('throttle:30,60');
+    Route::post('/demo/switch', [\App\Http\Controllers\DemoController::class, 'switch'])->name('demo.switch')->middleware('auth');
+}
+
 Route::middleware('auth')->group(function () {
 
     // لوحة التحكم

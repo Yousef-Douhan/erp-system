@@ -51,7 +51,7 @@ class AccountingService
     public static function nextEntryNumber(string $prefix = 'JE'): string
     {
         do {
-            $number = $prefix . '-' . date('Ymd') . '-' . strtoupper(Str::random(6));
+            $number = $prefix . '-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
         } while (JournalEntry::where('entry_number', $number)->exists());
 
         return $number;

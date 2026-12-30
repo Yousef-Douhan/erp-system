@@ -16,7 +16,14 @@ class PurchaseItemController extends Controller
     {
         $this->authorize('update', $purchase);
 
-        $validated = $this->validateItem($request);
+        $this->addItem($purchase, $this->validateItem($request));
+
+        return redirect()->back()->with('success', 'تم إضافة المنتج إلى الفاتورة وزيادة المخزون بنجاح.');
+    }
+
+    /** إضافة صنف مُتحقَّق منه: البضاعة تدخل المخزون ويتحدث إجمالي الفاتورة */
+    public function addItem(Purchase $purchase, array $validated): void
+    {
         $validated['total'] = $validated['quantity'] * $validated['unit_cost'];
         $validated['purchase_id'] = $purchase->id;
 
@@ -28,8 +35,6 @@ class PurchaseItemController extends Controller
 
             $this->updatePurchaseTotal($purchase);
         });
-
-        return redirect()->back()->with('success', 'تم إضافة المنتج إلى الفاتورة وزيادة المخزون بنجاح.');
     }
 
     // تحديث عنصر في فاتورة الشراء (تسوية فرق الكمية مع المخزون)

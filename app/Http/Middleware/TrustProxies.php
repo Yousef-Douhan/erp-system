@@ -14,6 +14,12 @@ class TrustProxies extends Middleware
      */
     protected $proxies;
 
+    /** خلف وسيط HTTPS (مثل Render) اضبط TRUSTED_PROXIES=* حتى تُبنى الروابط بـ https */
+    protected function proxies()
+    {
+        return config('app.trusted_proxies') ?: $this->proxies;
+    }
+
     /**
      * The headers that should be used to detect proxies.
      *

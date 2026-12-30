@@ -24,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
 
+        // exists:table,id يقبل سجلات صيدلية المستخدم فقط
+        \Illuminate\Support\Facades\Validator::setPresenceVerifier(new \App\Support\TenantPresenceVerifier($this->app['db']));
+
         // رسالة استعادة كلمة المرور بالعربي
         \Illuminate\Auth\Notifications\ResetPassword::toMailUsing(function ($user, string $token) {
             $url = url(route('password.reset', ['token' => $token, 'email' => $user->getEmailForPasswordReset()], false));

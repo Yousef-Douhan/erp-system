@@ -1,0 +1,20 @@
+# إعدادات النسخة التجريبية. لا أسرار هنا: APP_KEY يُولَّد عند كل تشغيل، والقاعدة داخل الحاوية فقط.
+APP_NAME="نظام الصيدلية"
+APP_ENV=production
+APP_DEBUG=false
+APP_TIMEZONE=Asia/Hebron
+TRUSTED_PROXIES=*
+DEMO_MODE=true
+LOG_CHANNEL=stderr
+LOG_LEVEL=warning
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_SOCKET=/run/mysqld/mysqld.sock
+DB_DATABASE=erp_demo
+DB_USERNAME=www-data
+DB_PASSWORD=
+CACHE_DRIVER=file
+SESSION_DRIVER=file
+QUEUE_CONNECTION=sync
+MAIL_MAILER=array
+ALLOW_REGISTRATION=false
