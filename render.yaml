@@ -1,0 +1,10 @@
+# النسخة التجريبية على Render (الخطة المجانية). النشر: Render > New > Blueprint > هذا المستودع
+services:
+  - type: web
+    name: pharmacy-erp-demo
+    runtime: docker
+    dockerfilePath: ./docker/demo/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /login
+    autoDeployTrigger: "off"

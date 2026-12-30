@@ -24,15 +24,19 @@ class ExpenseController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $this->validateExpense($request);
+        $this->record($this->validateExpense($request));
 
+        return redirect()->route('expenses.index')->with('success', 'تم تسجيل المصروف وخصمه من الخزينة بنجاح.');
+    }
+
+    /** تسجيل مصروف مُتحقَّق منه: خصم من الخزينة وقيد محاسبي */
+    public function record(array $validated): void
+    {
         DB::transaction(function () use ($validated) {
             $expense = Expense::create($validated);
             $this->withdraw($expense);
             $this->postEntry($expense);
         });
-
-        return redirect()->route('expenses.index')->with('success', 'تم تسجيل المصروف وخصمه من الخزينة بنجاح.');
     }
 
     public function update(Request $request, Expense $expense)

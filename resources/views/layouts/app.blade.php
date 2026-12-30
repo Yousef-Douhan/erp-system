@@ -219,9 +219,9 @@
 
             <div class="erp-sidebar-foot">
                 <div class="erp-user">
-                    <span class="erp-avatar">{{ mb_strtoupper(mb_substr($user->username ?? 'U', 0, 2)) }}</span>
+                    <span class="erp-avatar">{{ mb_strtoupper(mb_substr(($user?->full_name ?: $user?->username) ?: 'U', 0, 2)) }}</span>
                     <span class="erp-user-text">
-                        <strong>{{ $user->username ?? '' }}</strong>
+                        <strong>{{ $user?->full_name ?: $user?->username }}</strong>
                         <span>{{ $user?->getRoleNames()->implode('، ') ?: 'مستخدم' }}</span>
                         @if ($scopeLabel = \App\Support\Tenancy::describe())
                             <span style="color:#9FC3BF" title="{{ $scopeLabel }}">{{ $scopeLabel }}</span>
@@ -263,12 +263,12 @@
 
                     <div class="erp-menu" id="erpUserMenu">
                         <button type="button" class="erp-icon-btn" aria-haspopup="true" aria-expanded="false" aria-label="قائمة المستخدم" style="width:auto;padding:0 6px 0 10px;gap:8px;display:inline-flex;align-items:center">
-                            <span class="erp-avatar" style="width:30px;height:30px;border-radius:8px;font-size:12px;background:var(--ink)">{{ mb_strtoupper(mb_substr($user->username ?? 'U', 0, 2)) }}</span>
+                            <span class="erp-avatar" style="width:30px;height:30px;border-radius:8px;font-size:12px;background:var(--ink)">{{ mb_strtoupper(mb_substr(($user?->full_name ?: $user?->username) ?: 'U', 0, 2)) }}</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg>
                         </button>
                         <div class="erp-menu-panel" hidden>
                             <div class="erp-menu-head">
-                                <strong>{{ $user->username ?? '' }}</strong>
+                                <strong>{{ $user?->full_name ?: $user?->username }}</strong>
                                 <span>{{ $user->email ?? '' }}</span>
                             </div>
                             <a href="{{ $route('profile.edit') ?? '#' }}">
@@ -293,6 +293,9 @@
             </header>
 
             <main class="erp-content" id="erpContent">
+                @if (config('demo.enabled'))
+                    @include('partials.demo_bar')
+                @endif
                 @if (session('error'))
                     <div class="erp-flash is-error" role="alert">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="{{ $icons['alert'] }}"/></svg>

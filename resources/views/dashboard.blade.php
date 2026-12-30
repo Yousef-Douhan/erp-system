@@ -253,7 +253,7 @@
         <div class="home-hero-main">
             <div class="home-hello">
                 <div>
-                    <h2>{{ $greeting }}، {{ $user->username }}</h2>
+                    <h2>{{ $greeting }}، {{ $user->full_name ?: $user->username }}</h2>
                     <p>{{ $todayFigures ? 'هذه أرقام اليوم حتى الآن. اختر قسماً من الأسفل للمتابعة.' : 'اختر قسماً من الأسفل للبدء.' }}</p>
                 </div>
                 <span class="home-chip">{!! $svg('calendar') !!}{{ $todayLabel }}</span>
@@ -359,7 +359,7 @@
     {{-- ================= شريط الحالة ================= --}}
     <footer class="home-status">
         <span class="online"><i></i>متصل</span>
-        <span>{!! $svg('shield') !!}<b>{{ $user->username }}</b>@if ($roleName)<span style="color:var(--line)">|</span>{{ $roleName }}@endif</span>
+        <span>{!! $svg('shield') !!}<b>{{ $user->full_name ?: $user->username }}</b>@if ($roleName)<span style="color:var(--line)">|</span>{{ $roleName }}@endif</span>
         @if ($orgName)<span>{!! $svg('building') !!}{{ $orgName }}</span>@endif
         <span class="push">{!! $svg('calendar') !!}<span class="num">{{ now()->format('Y/m/d') }}</span></span>
         <span>{!! $svg('clock') !!}<span class="num" id="homeClock">{{ now()->format('H:i') }}</span></span>

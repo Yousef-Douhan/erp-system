@@ -286,6 +286,9 @@ class TransferCheckTest extends TestCase
 
     public function test_reviewer_finds_transfers_by_what_is_on_the_statement(): void
     {
+        // رقم الفاتورة فيه التاريخ، والبحث عن «30» يطابقه يوم 30 من الشهر
+        $this->travelTo(today()->setDay(15)->setTime(10, 0));
+
         $this->sellViaPos($this->cashier, [[$this->product, 2]], 20, ['payment_method' => 'jawwal_test', 'wallet_phone' => '0599123456', 'payer_name' => 'محمد خالد سعيد']);
         $this->sellViaPos($this->cashier, [[$this->product, 3]], 30, ['payment_method' => 'jawwal_test', 'wallet_phone' => '0567000999', 'payer_name' => 'ليلى حسن', 'payer_account' => '445566778', 'transfer_ref' => 'REF-9']);
 

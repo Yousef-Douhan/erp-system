@@ -514,7 +514,7 @@
         <div class="pos-ticket-head">
             <div class="pos-ticket-title">
                 <h2>فاتورة جديدة</h2>
-                <span class="pos-ticket-meta"><span>{{ auth()->user()->username }}</span><span class="num" id="posClock">{{ now()->format('H:i') }}</span></span>
+                <span class="pos-ticket-meta"><span>{{ auth()->user()->full_name ?: auth()->user()->username }}</span><span class="num" id="posClock">{{ now()->format('H:i') }}</span></span>
             </div>
             <div class="pos-customer-row">
                 <div>

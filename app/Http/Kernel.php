@@ -38,6 +38,8 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             // إخراج الحساب الموقوف فوراً حتى لو كانت جلسته مفتوحة
             \App\Http\Middleware\EnsureUserIsActive::class,
+            // قيود النسخة التجريبية (لا تفعل شيئاً عندما DEMO_MODE=false)
+            \App\Http\Middleware\DemoGuard::class,
         ],
 
         'api' => [

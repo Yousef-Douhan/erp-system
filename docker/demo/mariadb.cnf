@@ -1,0 +1,12 @@
+[mysqld]
+# لا يستمع على الشبكة: الاتصال عبر socket داخل الحاوية فقط
+skip-networking
+skip-name-resolve
+skip-log-bin
+performance_schema = OFF
+innodb_buffer_pool_size = 48M
+innodb_log_file_size = 16M
+innodb_flush_log_at_trx_commit = 0
+key_buffer_size = 1M
+max_connections = 15
+table_open_cache = 200
